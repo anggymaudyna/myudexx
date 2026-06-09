@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggy Maudyna - Portfolio & Gallery</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --nebula-dark: #0f051d;      
+            --nebula-purple: #32105c;    
+            --nebula-light: #f3e5f5;     
+            --nebula-accent: #ba68c8;    
+            --nebula-neon: #ea80fc;      
+            --text-light: #f3e5f5;       
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-light); 
+            background-color: var(--nebula-dark);
+            
+            background-image: 
+                radial-gradient(circle at 50% 40%, rgba(234, 128, 252, 0.15) 0%, rgba(74, 20, 140, 0.4) 40%, transparent 70%),
+                radial-gradient(circle at 80% 20%, rgba(138, 43, 226, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(75, 0, 130, 0.4) 0%, transparent 60%),
+                radial-gradient(circle at 15% 15%, #fff 1px, transparent 1px),
+                radial-gradient(circle at 85% 30%, #fff 1.5px, transparent 1.5px),
+                radial-gradient(circle at 30% 70%, #fff 2px, rgba(255,255,255,0.2) 4px, transparent 7px),
+                radial-gradient(circle at 75% 80%, #fff 1px, transparent 1px),
+                radial-gradient(circle at 90% 65%, #ea80fc 2px, rgba(234,128,252,0.3) 5px, transparent 9px),
+                radial-gradient(circle at 40% 15%, #fff 1.2px, transparent 1.2px),
+                linear-gradient(135deg, #090214 0%, #1a0933 40%, #2b0c54 70%, #0a0316 100%);
+                
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .navbar-custom {
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .navbar-custom .nav-link {
+            color: white !important;
+            font-size: 0.95rem;
+            font-weight: 900;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5); 
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: var(--nebula-neon) !important; 
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        header {
+            background: linear-gradient(to bottom, rgba(30, 10, 60, 0.6), rgba(15, 5, 29, 0));
+            padding: 140px 20px 150px;
+            position: relative;
+            overflow: hidden; 
+        }
+
+        .hero-title {
+            font-family: 'Fredoka', cursive;
+            text-shadow: 0 0 15px rgba(234, 128, 252, 0.6), 3px 3px 6px rgba(0, 0, 0, 0.5); 
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-subtitle {
+            color: var(--nebula-light); 
+            position: relative;
+            z-index: 5;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .section-title {
+            font-family: 'Fredoka', cursive;
+            color: var(--nebula-light); 
+            text-shadow: 0 0 10px rgba(234, 128, 252, 0.4);
+        }
+
+        .about-card {
+            background: rgba(25, 12, 47, 0.75); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 32px; 
+            border: 2px solid rgba(186, 104, 200, 0.25); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .profile-img-wrapper {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #ea80fc; 
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(234, 128, 252, 0.5); 
+        }
+
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .experience-title {
+            font-family: 'Fredoka', cursive;
+            color: var(--nebula-light);
+            font-size: 1.8rem;
+        }
+
+        .experience-item {
+            border-left: 2px solid var(--nebula-accent);
+            padding-left: 15px;
+            position: relative;
+            height: 100%;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--nebula-neon);
+            border-radius: 50%;
+            left: -6px;
+            top: 6px;
+            box-shadow: 0 0 8px var(--nebula-neon);
+        }
+
+        .skill-badge {
+            font-size: 0.9rem;
+            font-weight: 600;
+            background-color: rgba(15, 5, 29, 0.6); 
+            color: var(--nebula-light); 
+            padding: 8px 20px;
+            border: 2px solid #ea80fc; 
+            border-radius: 50px;
+            display: inline-block;
+            transition: all 0.2s;
+            box-shadow: 0 0 8px rgba(234, 128, 252, 0.2); 
+        }
+
+        .skill-badge:hover {
+            background-color: var(--nebula-neon); 
+            color: var(--nebula-dark); 
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(234, 128, 252, 0.6); 
+        }
+
+        .portfolio-badge {
+            background-color: #ba68c8; 
+            color: var(--nebula-dark); 
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .portfolio-title {
+            font-family: 'Fredoka', cursive;
+            color: var(--nebula-light); 
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-card {
+            background-color: rgba(25, 12, 47, 0.75); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 32px; 
+            border: 2px solid rgba(186, 104, 200, 0.25); 
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            border: 2px solid #ea80fc; 
+            box-shadow: 0 16px 32px rgba(234, 128, 252, 0.3) !important;
+        }
+
+        .portfolio-img-wrapper {
+            width: 100%;
+            height: 230px; 
+            background-color: #1a0f30; 
+            overflow: hidden;
+            border-radius: 20px; 
+        }
+
+        .portfolio-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- STYLES UNTUK GALERI FOTO --- */
+        .gallery-card {
+            background-color: rgba(25, 12, 47, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            border: 1px solid rgba(234, 128, 252, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.03);
+            border-color: #ea80fc;
+            box-shadow: 0 12px 30px rgba(234, 128, 252, 0.25);
+        }
+
+        .gallery-img-wrapper {
+            width: 100%;
+            height: 260px; 
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .gallery-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 5, 29, 0.9), transparent);
+            padding: 20px 15px 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #f3e5f5;
+            margin: 0;
+            text-align: center;
+        }
+
+        .btn-custom {
+            background-color: var(--nebula-neon); 
+            color: var(--nebula-dark); 
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 12px;
+            border-radius: 16px; 
+            border: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(234, 128, 252, 0.3); 
+        }
+
+        .btn-custom:hover {
+            background-color: #e1bee7; 
+            color: var(--nebula-dark);
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(234, 128, 252, 0.5); 
+        }
+
+        .modal-content-custom {
+            background-color: #120a2a; 
+            border-radius: 32px;
+            border: 2px solid #ea80fc; 
+            overflow: hidden;
+        }
+
+        .modal-body .btn-close {
+            background-color: white; 
+            opacity: 0.8;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        footer {
+            background-color: rgba(15, 5, 29, 0.8); 
+            backdrop-filter: blur(10px);
+            color: var(--nebula-light); 
+            font-family: 'Fredoka', cursive;
+        }
+
+        .footer-link {
+            color: var(--nebula-light); 
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background-color: rgba(186, 104, 200, 0.15); 
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-link:hover {
+            color: var(--nebula-dark); 
+            background-color: #ea80fc; 
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(234, 128, 252, 0.3); 
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand navbar-custom pt-4">
+        <div class="container justify-content-center">
+            <div class="navbar-nav gap-4">
+                <a class="nav-link" href="#home">home</a>
+                <a class="nav-link" href="#about">about me</a>
+                <a class="nav-link" href="#portfolio">portfolio</a>
+                <a class="nav-link" href="#gallery">gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="text-center text-white position-relative">
+        <img src="img/unga1.png" width="50px" class="sticker position-absolute bottom-0 end-0 m-5 pt-4 d-none d-md-block" style="transform: rotate(-15deg);" alt="Bunga">
+        <h1 class="hero-title display-1 fw-bold mt-5">Welcome to<br>My world everyone!!</h1>
+        <p class="hero-subtitle fs-5 mt-2 opacity-90">By Anggy Maudyna</p>
+    </header>
+
+    <main class="container my-5 py-3">
+        
+        <!-- SECTION: ABOUT ME -->
+        <div class="text-center mb-4">
+            <h2 class="section-title display-6 fw-bold">About Me ✨</h2>
+        </div>
+
+        <section id="about" class="mb-5 row g-4 align-items-stretch">
+            <div class="col-lg-7">
+                <div class="card about-card shadow-sm p-4 h-100 d-flex flex-column justify-content-center">
+                    <div class="row align-items-center g-4">
+                        <div class="col-md-4 text-center">
+                            <div class="profile-img-wrapper shadow-sm">
+                                <img src="img/d.jpeg" alt="Anggy Maudyna">
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h3 class="fw-bold mb-2" style="color: var(--nebula-light); font-family: 'Fredoka', cursive;">Halo, Semua 👋</h3>
+                            <p class="text-light leading-relaxed mb-0">
+                                Perkenalan saya ANGGY MAUDYNA atau akrab disapa Maudy atau Anggy. Saya adalah seorang mahasiswa semester 2 di Politeknik Negeri Ujung Pandang, Jurusan Teknik Informatika dan Komputer, Prodi D4 Teknik Multimedia dan Jaringan, .Saya memiliki minat yang cukup besar terhadap dunia IT, terlebih dalam bidang multimedia dan jaringan. Selain belajar teknologi, hobi saya adalah mendengarkan musik, bernyanyi,membaca novel, serta menonton film.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card about-card shadow-sm p-4 h-100 d-flex flex-column justify-content-center">
+                    <h3 class="fw-bold mb-3" style="color: var(--nebula-light); font-family: 'Fredoka', cursive;">My Skills 🚀</h3>
+                    <p class="text-light small mb-3">Berikut adalah beberapa Skill yang saya miliki😉</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="skill-badge">🎨 Editing</span>
+                        <span class="skill-badge">📸 Fotografi</span>
+                        <span class="skill-badge">🍲 Cooking</span>
+                        <span class="skill-badge">🎤 Singing</span>
+                        <span class="skill-badge">💃 Dancing</span>
+                    </div>
+                </div>
+            </div>
+
+           <div class="col-12 mt-4">
+                <div class="card about-card shadow-sm p-4">
+                    <div class="text-center mb-4">
+                        <h4 class="experience-title">Life Experience ✨</h4>
+                    </div>
+                    
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-4 justify-content-center">
+                        
+                        <div class="col">
+                            <div class="experience-item">
+                                <span class="fw-bold d-block" style="color: var(--nebula-neon);">Peserta OSN Informatika – Tingkat Kabupaten/Kota</span>
+                                <small class="text-white-50 d-block mb-1">Delegasi SMAN 2 Maros</small>
+                                <p class="text-light small mb-0">Terpilih sebagai delegasi sekolah untuk berkompetisi dalam Olimpiade Sains Nasional (OSN) bidang Informatika. Mengasah kemampuan computational thinking (berpikir komputasional), analisis algoritma, dan pemecahan masalah kompleks di bawah batasan waktu kompetisi.</p>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="experience-item">
+                                <span class="fw-bold d-block" style="color: var(--nebula-neon);">Anggota Tim Tari Tradisional/Modern – SPPC 2024</span>
+                                <small class="text-white-50 d-block mb-1">Performa Kreatif & Seni</small>
+                                <p class="text-light small mb-0">Berkolaborasi dalam tim untuk menampilkan pertunjukan tari pada ajang SPPC 2024 yang dihadiri oleh ratusan penonton. Menunjukkan komitmen tinggi melalui latihan rutin serta melatih kerja sama tim, keselarasan gerakan, dan rasa percaya diri tampil di ruang publik.</p>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="experience-item">
+                                <span class="fw-bold d-block" style="color: var(--nebula-neon);">Peserta Lomba Scrabble – PORSENI Tingkat Sekolah (2022)</span>
+                                <small class="text-white-50 d-block mb-1">Kompetisi Strategi & Bahasa</small>
+                                <p class="text-light small mb-0">Berpartisipasi aktif sebagai perwakilan kelas dalam kompetisi Scrabble pada ajang PORSENI sekolah untuk menguji strategi dan penguasaan kosakata. Melatih kemampuan berpikir cepat, analisis penempatan kata taktis, serta manajemen waktu di bawah tekanan pertandingan.</p>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="experience-item">
+                                <span class="fw-bold d-block" style="color: var(--nebula-neon);">Peserta Lomba Pidato Bahasa Inggris (Speech Contest) – Tingkat SMP</span>
+                                <small class="text-white-50 d-block mb-1">Pengembangan Public Speaking</small>
+                                <p class="text-light small mb-0">Berkompetisi dalam ajang lomba pidato bahasa Inggris untuk mengasah kemampuan berbicara di depan umum (public speaking) dan kelancaran berbahasa. Menyusun materi pidato secara mandiri dan melatih penyampaian pesan yang persuasif serta artikulatif.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-5 opacity-25" style="color: var(--nebula-accent);">
+
+        <!-- SECTION: MY PORTFOLIO -->
+        <div class="text-center mb-4">
+            <h2 class="section-title display-6 fw-bold">My Portfolio 📂</h2>
+        </div>
+
+        <section id="portfolio" class="mb-5">
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Desain Poster Grafis</span>
+                                <h4 class="portfolio-title">Poster Graduation</h4>
+                                <p class="text-light small">Poster ini saya buat saat saya kelas 10 SMA,Poster ini merupakan hasil tugas yang di berikan guru informatika saya.</p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/Biru berwarna lucu wisuda perpisahan spanduk.png" alt="Hasil Desain 1">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek1">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Desain Sablon baju</span>
+                                <h4 class="portfolio-title">Sablon baju</h4>
+                                <p class="text-light small">Desain ini saya buat sebagai pilihan desain Workshop Multimedia saya. </p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/DESIGN Maudy.png" alt="Hasil Desain 2">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek2">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Desain sablon baju</span>
+                                <h4 class="portfolio-title">Sablon baju</h4>
+                                <p class="text-light small">Desain ini saya buat sebagai pilihan desain Workshop Multimedia saya. </p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/DESAIN 1 maudy.png" alt="Hasil Desain 3">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek3">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Poster Infografis</span>
+                                <h4 class="portfolio-title">Poster infografis</h4>
+                                <p class="text-light small">Desain ini saya buat sebagai pilihan desain Workshop Multimedia saya.</p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/HASIL DESAIN POSTER.png" alt="Hasil Desain 4">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek4">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Desain poster</span>
+                                <h4 class="portfolio-title">Desain poster produk</h4>
+                                <p class="text-light small">Ini merupakan desain untuk promosi sebuah produk</p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/Pameran Seni Rupa.png" alt="Hasil Desain 5">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek5">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Desain Poster</span>
+                                <h4 class="portfolio-title">Poster promosi</h4>
+                                <p class="text-light small">Desain poster untuk promosi sebuah produk yang saya buat semasa SMA</p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/Poster pembukaan toko makanan jajanan kue promosi foto.png" alt="Hasil Desain 6">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek6">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Workshop Multimedia</span>
+                                <h4 class="portfolio-title">Desain Mug </h4>
+                                <p class="text-light small">Desain mug untuk tugas mata kuliah workshop multimedia</p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/c.png" alt="Hasil Desain 7">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek7">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Desain Multimedia</span>
+                                <h4 class="portfolio-title">Desan Logo</h4>
+                                <p class="text-light small">Hasil dari desain brief</p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/b.png" alt="Hasil Desain 8">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek8">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portfolio-card shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column gap-2">
+                            <div>
+                                <span class="portfolio-badge">Poster</span>
+                                <h4 class="portfolio-title">Poster Promosi</h4>
+                                <p class="text-light small">Poster promosi untuk produk berask</p>
+                            </div>
+                            <div class="portfolio-img-wrapper mt-auto mb-3">
+                                <img src="img/Jual Beras Murah.png" alt="Hasil Desain 9">
+                            </div>
+                            <button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#modalProyek9">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="modalProyek1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/Biru berwarna lucu wisuda perpisahan spanduk.png" class="img-fluid w-100" alt="Detail Gambar 1">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProyek2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/DESIGN Maudy.png" class="img-fluid w-100" alt="Detail Gambar 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProyek3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/DESAIN 1 maudy.png" class="img-fluid w-100" alt="Detail Gambar 3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProyek4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/HASIL DESAIN POSTER.png" class="img-fluid w-100" alt="Detail Gambar 4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProyek5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/Pameran Seni Rupa.png" class="img-fluid w-100" alt="Detail Gambar 5">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProyek6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/Poster pembukaan toko makanan jajanan kue promosi foto.png" class="img-fluid w-100" alt="Detail Gambar 6">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProyek7" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/c.png" class="img-fluid w-100" alt="Detail Gambar 7">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProyek8" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/b.png" class="img-fluid w-100" alt="Detail Gambar 8">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProyek9" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 rounded-circle" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img src="img/Jual Beras Murah.png" class="img-fluid w-100" alt="Detail Gambar 9">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+        <hr class="my-5 opacity-25" style="color: var(--nebula-accent);">
+
+        <!-- ========================================== -->
+        <!-- SECTION: PHOTOGRAPHY GALLERY (13 FOTO) -->
+        <!-- ========================================== -->
+        <div class="text-center mb-4">
+            <h2 id="gallery" class="section-title display-6 fw-bold">Photography Gallery 📸</h2>
+            <p class="text-light opacity-75 small">Beberapa koleksi foto yang saya ambil.</p>
+        </div>
+
+        <section class="mb-5">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3 justify-content-center">
+                
+                <!-- Foto 1 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto1">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.11.jpeg" alt="Koleksi Foto 1">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 01</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 2 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto2">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.12 (1).jpeg" alt="Koleksi Foto 2">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 02</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto3">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.12.jpeg "alt="Koleksi Foto 3">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 03</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 4 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto4">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.13 (1).jpeg" alt="Koleksi Foto 4">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 04</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 5 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto5">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.13 (2).jpeg" alt="Koleksi Foto 5">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 05</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 6 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto6">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.13 (3).jpeg" alt="Koleksi Foto 6">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 06</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 7 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto7">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.13.jpeg" alt="Koleksi Foto 7">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 07</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 8 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto8">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.14 (1).jpeg" alt="Koleksi Foto 8">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 08</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 9 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto9">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.14.jpeg" alt="Koleksi Foto 9">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 09</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 10 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto10">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.15 (1).jpeg" alt="Koleksi Foto 10">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 10</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 11 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto11">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.15 (2).jpeg" alt="Koleksi Foto 11">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 11</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 12 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto12">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.15.jpeg" alt="Koleksi Foto 12">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 12</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto 13 -->
+                <div class="col">
+                    <div class="card gallery-card" data-bs-toggle="modal" data-bs-target="#modalFoto13">
+                        <div class="gallery-img-wrapper">
+                            <img src="img/WhatsApp Image 2026-06-09 at 00.41.16.jpeg" alt="Koleksi Foto 13">
+                            <div class="gallery-overlay"><p class="gallery-caption">Captured Moment 13</p></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL POPUP UNTUK PREVIEW BESAR (13 MODAL)  -->
+    <!-- ========================================== -->
+    <div class="modal fade" id="modalFoto1" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.11.jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto2" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.12 (1).jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto3" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.12.jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto4" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.13 (1).jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto5" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.13 (2).jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto6" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.13 (3).jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto7" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.13.jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto8" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.14 (1).jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto9" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.14.jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto10" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.15 (1).jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto11" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.15 (2).jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto12" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.15.jpeg" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalFoto13" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-md"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/WhatsApp Image 2026-06-09 at 00.41.16.jpeg" class="img-fluid w-100"></div></div></div></div>
+
+    <!-- MODAL PORTFOLIO -->
+    <div class="modal fade" id="modalProyek1" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/Biru berwarna lucu wisuda perpisahan spanduk.png" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalProyek2" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/DESIGN Maudy.png" class="img-fluid w-100"></div></div></div></div>
+    <div class="modal fade" id="modalProyek3" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content modal-content-custom"><div class="modal-body p-0 position-relative"><button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button><img src="img/DESAIN 1 maudy.png" class="img-fluid w-100"></div></div></div></div>
+
+    <footer class="text-center py-4 mt-5">
+        <div class="container d-flex flex-wrap justify-content-center gap-3 align-items-center">
+            <p class="m-0 me-md-3">Let's Connect with Me! ✨</p>
+            <a href="https://www.instagram.com/modyynaaa?igsh=MW5oaGw2aW1nZWVzYQ==" target="_blank" class="footer-link">
+                <i class="bi bi-instagram"></i> Instagram
+            </a>
+            <a href="https://www.tiktok.com/@hailopyuuuuuu?_r=1&_t=ZS-96euSnvf3K6" target="_blank" class="footer-link">
+                <i class="bi bi-tiktok"></i> TikTok
+            </a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
